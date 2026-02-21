@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HydBus | Hyderabad City Buses</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1> 🚌 ROUTE MASTER  </h1>
+  <p>Book Your Hyderabad City Bus</p>
+</header>
+
+<section class="booking">
+  <h2>Search Bus Routes</h2>
+
+  <select id="from">
+    <option>Select Departure</option>
+    <option>Secunderabad</option>
+    <option>Charminar</option>
+    <option>Kukatpally</option>
+    <option>LB Nagar</option>
+    <option>Miyapur</option>
+  </select>
+
+  <select id="to">
+    <option>Select Destination</option>
+    <option>Charminar</option>
+    <option>Hitech City</option>
+    <option>Mehdipatnam</option>
+    <option>ECIL</option>
+  </select>
+
+  <input type="date" id="date">
+
+  <button onclick="showSeats()">Search</button>
+</section>
+
+<section id="seatsSection" class="hidden">
+  <h2>Select Seats</h2>
+  <div class="seats" id="seats"></div>
+</section>
+
+<section class="payment hidden" id="payment">
+  <h2>Payment</h2>
+
+  <p>Total Fare: <b>₹ <span id="fare">0</span></b></p>
+
+  <label>
+    <input type="radio" name="pay" checked> Cash
+  </label>
+
+  <label>
+    <input type="radio" name="pay"> QR Code
+  </label>
+
+  <br><br>
+  <button onclick="downloadTicket()">Download Ticket PDF</button>
+</section>
+
+<section class="live">
+  <h2>📍 Live Bus Location</h2>
+  <button onclick="getLocation()">Track Bus</button>
+  <p id="location"></p>
+</section>
+
+<footer>
+  © 2026 HydBus | TSRTC – Telangana State Road Transport Corporation
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
